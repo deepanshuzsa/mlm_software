@@ -9350,3 +9350,24 @@ p {
     .studio-ambient-ring.is-outer { width: 380px; height: 380px; }
     .studio-ambient-ring.is-inner { width: 290px; height: 290px; }
 }
+
+
+/* Brand Logo Restoration */
+.brand img.brand-logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-brand img.footer-logo-img {
+    height: 76px;
+    width: auto;
+}
+
+.unlock-logo-img {
+    height: 58px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}

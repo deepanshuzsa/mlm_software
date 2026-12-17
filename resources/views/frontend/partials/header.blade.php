@@ -26,27 +26,8 @@
 <header class="topbar {{ $isOverlayHero ? 'topbar--overlay' : '' }}" data-site-header>
     <nav class="nav-shell" aria-label="Primary navigation">
         <div class="nav-inner">
-            <a href="{{ route('frontend.home') }}" class="brand brand-lockup" aria-label="AI MLM Company home">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="36" height="32" viewBox="0 0 42 36" fill="none">
-                        <defs>
-                            <linearGradient id="navAiBrandGrad" x1="0" y1="36" x2="42" y2="0" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#087BFF" />
-                                <stop offset="52%" stop-color="#1649E8" />
-                                <stop offset="100%" stop-color="#7200E8" />
-                            </linearGradient>
-                        </defs>
-                        <!-- Geometric A -->
-                        <path d="M15.8 3.5C16.5 2 18.6 2 19.3 3.5L29.6 28.4C30.2 29.8 29.1 31.4 27.6 31.4H23.7C22.7 31.4 21.8 30.8 21.4 29.9L19.9 26.1H11.9L10.4 29.9C10 30.8 9.1 31.4 8.1 31.4H4.3C2.8 31.4 1.7 29.8 2.3 28.4L12.6 3.5H15.8ZM13.7 20.8H18.1L15.9 14.6L13.7 20.8Z" fill="url(#navAiBrandGrad)" />
-                        <!-- Dot & stem for i -->
-                        <rect x="32.5" y="12.2" width="5.6" height="19.2" rx="2.8" fill="url(#navAiBrandGrad)" />
-                        <circle cx="35.3" cy="5.8" r="3.2" fill="url(#navAiBrandGrad)" />
-                    </svg>
-                </span>
-                <span class="brand-wordmark">
-                    <strong>AI MLM</strong>
-                    <span>Company</span>
-                </span>
+            <a href="{{ route('frontend.home') }}" class="brand" aria-label="MLM Software Powered by AI home">
+                <img src="{{ asset('logo/logo.png') }}" alt="MLM Software Powered by AI logo" class="brand-logo-img" width="48" height="49">
             </a>
 
             <div class="nav-links" aria-label="Desktop navigation">
