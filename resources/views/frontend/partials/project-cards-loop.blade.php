@@ -1,5 +1,5 @@
 @forelse ($projects as $project)
-    <article class="sol-glass-card proj-card reveal is-visible">
+    <article class="sol-glass-card proj-card">
         <a href="{{ route('frontend.projects.show', $project->slug) }}" class="proj-card-media" aria-label="View {{ $project->project_name }} details">
             @if ($project->thumbnail_url)
                 <img src="{{ $project->thumbnail_url }}" alt="{{ $project->project_name }}" loading="lazy" decoding="async">
@@ -53,8 +53,8 @@
         <div class="proj-empty-icon">
             @include('frontend.partials.icon', ['name' => 'compass'])
         </div>
-        <h3>No Published Demos Match Your Filter</h3>
-        <p>Try selecting another MLM software category or clearing your search keywords to browse all live demos.</p>
+        <h3>No Published Demos Found</h3>
+        <p>Only published demos added through the Admin Demo Manager are displayed here. Clear filters or check back after publishing a demo.</p>
         <button type="button" class="btn-hero-primary" data-reset-project-filters>
             <span>Show All Projects</span>
         </button>

@@ -39,7 +39,7 @@
             </div>
 
             <!-- Interactive Filter & Search Shell -->
-            <div class="sol-glass-card proj-filter-bar reveal">
+            <div class="sol-glass-card proj-filter-bar reveal in-view">
                 <form id="projectFilterForm" action="{{ route('frontend.projects') }}" method="GET" class="proj-search-row">
                     <div class="proj-search-input-wrap">
                         <span class="proj-search-icon" aria-hidden="true">
