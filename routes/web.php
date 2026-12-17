@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminProjectDemoController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ProjectDemoController;
 use App\Http\Controllers\TempController;
@@ -84,3 +85,21 @@ Route::middleware([DemoStudioAuth::class])->prefix('demo-studio')->group(functio
     Route::patch('/projects/{project}/toggle-featured', [AdminProjectDemoController::class, 'toggleFeatured'])->name('demo-studio.toggle-featured');
     Route::delete('/projects/{project}', [AdminProjectDemoController::class, 'destroy'])->name('demo-studio.destroy');
 });
+
+// Dedicated 404 Route
+Route::get('/404', [CampaignController::class, 'notFound'])->name('not-found');
+
+// Campaign Lead Submission Route (stores into `lead_details`)
+Route::post('/campaign-lead', [CampaignController::class, 'storeLead'])->name('campaign.lead.store');
+
+// Campaign-wise Dynamic Routes (`/<campaign>/{username}`) configured in config/campaigns.php
+foreach (array_keys(config('campaigns', [])) as $campaignSlug) {
+    Route::get("/{$campaignSlug}/{username}", [CampaignController::class, 'show'])
+        ->defaults('campaign', $campaignSlug)
+        ->name("campaign.{$campaignSlug}");
+}
+
+// Root-level Dynamic Username Route (`/{username}`) — kept last after all static routes
+Route::get('/{username}', [CampaignController::class, 'showDirect'])
+    ->where('username', '^(?!admin$|services$|about$|platform$|packages$|mobile-app$|contact$|pricing$|quote$|blog$|projects$|demo-studio$|mlm-software-company-meerut$|ai-integration$|forget-password$|404$|api$|uploads$|frontendassets$|favicon).*$')
+    ->name('user.public.profile');
