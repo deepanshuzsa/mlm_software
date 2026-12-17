@@ -76,7 +76,7 @@
 @endphp
 
 <!-- SECTION 02 — AI ECOSYSTEM SECTION (Pixel-Matched Circular Orbital Composition) -->
-<section id="ai-ecosystem" class="eco-ref-section" aria-label="AI Ecosystem">
+<section id="ai-ecosystem" class="eco-ref-section" data-mouse-zone aria-label="AI Ecosystem">
     @if (!empty($includeAnchor))
         <span id="ai-integration" class="eco-anchor-offset" aria-hidden="true"></span>
     @endif
@@ -109,10 +109,16 @@
         </svg>
 
         <!-- Floating Translucent Glass Bokeh Spheres -->
-        <span class="eco-sphere eco-sphere-tr"></span>
-        <span class="eco-sphere eco-sphere-ml"></span>
-        <span class="eco-sphere eco-sphere-bl"></span>
-        <span class="eco-sphere eco-sphere-br"></span>
+        <span class="eco-sphere eco-sphere-tr" data-mouse-ball="-30" data-ball-float="0.4"></span>
+        <span class="eco-sphere eco-sphere-ml" data-mouse-ball="36" data-ball-float="1.2"></span>
+        <span class="eco-sphere eco-sphere-bl" data-mouse-ball="-34" data-ball-float="2.0"></span>
+        <span class="eco-sphere eco-sphere-br" data-mouse-ball="28" data-ball-float="2.9"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--1" data-mouse-ball="42" data-ball-float="0.7"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--2" data-mouse-ball="-26" data-ball-float="1.6"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--3" data-mouse-ball="38" data-ball-float="2.4"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--4" data-mouse-ball="-40" data-ball-float="3.3"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--5" data-mouse-ball="24" data-ball-float="4.1"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--6" data-mouse-ball="-32" data-ball-float="4.8"></span>
     </div>
 
     <div class="container">

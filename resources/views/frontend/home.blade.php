@@ -315,6 +315,12 @@
                 <!-- Floating Ambient 3D Balls (Mouse-Interactive) -->
                 <span class="hero-mouse-ball hero-ball-lavender" data-mouse-ball="-24" data-ball-float="0"></span>
                 <span class="hero-mouse-ball hero-ball-pearl" data-mouse-ball="20" data-ball-float="2.1"></span>
+                <span class="footer-ball home-hero-ball home-hero-ball--1" data-mouse-ball="34" data-ball-float="0.8"></span>
+                <span class="footer-ball home-hero-ball home-hero-ball--2" data-mouse-ball="-30" data-ball-float="1.7"></span>
+                <span class="footer-ball home-hero-ball home-hero-ball--3" data-mouse-ball="42" data-ball-float="2.5"></span>
+                <span class="footer-ball home-hero-ball home-hero-ball--4" data-mouse-ball="-36" data-ball-float="3.2"></span>
+                <span class="footer-ball home-hero-ball home-hero-ball--5" data-mouse-ball="28" data-ball-float="4.1"></span>
+                <span class="footer-ball home-hero-ball home-hero-ball--6" data-mouse-ball="-22" data-ball-float="4.9"></span>
             </div>
 
             <div class="container hero-saas-inner">
@@ -557,7 +563,7 @@
         </section>
 
         <!-- SECTION 01 — ONE UNIFIED AI MLM PLATFORM (Exact Reference Layout) -->
-        <section id="solutions" class="sol-ref-section" aria-labelledby="solutionsTitle">
+        <section id="solutions" class="sol-ref-section" data-mouse-zone aria-labelledby="solutionsTitle">
             <!-- Soft Ice-Blue & Lavender Background Waves + Floating 3D Spheres -->
             <div class="sol-ref-bg" aria-hidden="true">
                 <div class="sol-ref-wave-img">
@@ -584,10 +590,16 @@
                     <path d="M0,715 C260,675 490,775 760,820" stroke="rgba(255,255,255,0.72)" stroke-width="2" fill="none" />
                 </svg>
 
-                <span class="sol-sphere sol-sphere-tr"></span>
-                <span class="sol-sphere sol-sphere-mr"></span>
-                <span class="sol-sphere sol-sphere-bl"></span>
-                <span class="sol-sphere sol-sphere-br"></span>
+                <span class="sol-sphere sol-sphere-tr" data-mouse-ball="-28" data-ball-float="0.4"></span>
+                <span class="sol-sphere sol-sphere-mr" data-mouse-ball="34" data-ball-float="1.3"></span>
+                <span class="sol-sphere sol-sphere-bl" data-mouse-ball="-36" data-ball-float="2.1"></span>
+                <span class="sol-sphere sol-sphere-br" data-mouse-ball="26" data-ball-float="3.0"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--1" data-mouse-ball="38" data-ball-float="0.9"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--2" data-mouse-ball="-32" data-ball-float="1.8"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--3" data-mouse-ball="44" data-ball-float="2.7"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--4" data-mouse-ball="-24" data-ball-float="3.5"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--5" data-mouse-ball="30" data-ball-float="4.2"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--6" data-mouse-ball="-40" data-ball-float="4.9"></span>
             </div>
 
             <div class="container sol-ref-container">
@@ -737,7 +749,7 @@
         @include('frontend.partials.home-ai-ecosystem', ['includeAnchor' => true])
 
         <!-- SECTION 03 — ALL MLM SOFTWARE TYPES WE BUILD (With Atmospheric Wave Backdrop) -->
-        <section id="mlm-types" class="section mlm-types-section" aria-labelledby="mlmTypesTitle">
+        <section id="mlm-types" class="section mlm-types-section" data-mouse-zone aria-labelledby="mlmTypesTitle">
             <div class="mlm-types-bg" aria-hidden="true">
                 <div class="mlm-types-wave-img">
                     <picture>
@@ -761,8 +773,14 @@
                     <path d="M0,0 L560,0 C340,140 160,260 0,340 Z" fill="url(#mlmWaveTL)" />
                     <path d="M1440,820 L1440,460 C1190,560 980,710 740,820 Z" fill="url(#mlmWaveBR)" />
                 </svg>
-                <span class="sol-sphere sol-sphere-tr"></span>
-                <span class="sol-sphere sol-sphere-bl"></span>
+                <span class="sol-sphere sol-sphere-tr" data-mouse-ball="-30" data-ball-float="0.5"></span>
+                <span class="sol-sphere sol-sphere-bl" data-mouse-ball="36" data-ball-float="1.4"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--1" data-mouse-ball="40" data-ball-float="2.0"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--2" data-mouse-ball="-34" data-ball-float="2.8"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--3" data-mouse-ball="28" data-ball-float="3.6"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--4" data-mouse-ball="-42" data-ball-float="1.1"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--5" data-mouse-ball="32" data-ball-float="4.3"></span>
+                <span class="footer-ball home-sec-ball home-sec-ball--6" data-mouse-ball="-26" data-ball-float="4.8"></span>
             </div>
             <div class="container mlm-types-container">
                 <div class="sol-ref-heading text-center reveal">

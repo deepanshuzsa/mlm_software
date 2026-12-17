@@ -15,7 +15,7 @@
 @endphp
 
 <!-- SECTION 04 — ABOUT OUR COMPANY (Exact Reference Visual Recreation) -->
-<section id="about-company" class="about-ref-section" aria-labelledby="aboutCompanyTitle">
+<section id="about-company" class="about-ref-section" data-mouse-zone aria-labelledby="aboutCompanyTitle">
     <span id="mobile-showcase" class="eco-anchor-offset" aria-hidden="true"></span>
     <span id="why-choose-us" class="eco-anchor-offset" aria-hidden="true"></span>
 
@@ -45,10 +45,16 @@
             <path d="M0,730 C320,695 560,810 860,860" stroke="rgba(255,255,255,0.75)" stroke-width="2" fill="none" />
         </svg>
 
-        <span class="about-sphere about-sphere-tr"></span>
-        <span class="about-sphere about-sphere-ml"></span>
-        <span class="about-sphere about-sphere-bl"></span>
-        <span class="about-sphere about-sphere-br"></span>
+        <span class="about-sphere about-sphere-tr" data-mouse-ball="-28" data-ball-float="0.5"></span>
+        <span class="about-sphere about-sphere-ml" data-mouse-ball="34" data-ball-float="1.4"></span>
+        <span class="about-sphere about-sphere-bl" data-mouse-ball="-38" data-ball-float="2.3"></span>
+        <span class="about-sphere about-sphere-br" data-mouse-ball="30" data-ball-float="3.1"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--1" data-mouse-ball="44" data-ball-float="0.8"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--2" data-mouse-ball="-26" data-ball-float="1.7"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--3" data-mouse-ball="36" data-ball-float="2.6"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--4" data-mouse-ball="-42" data-ball-float="3.4"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--5" data-mouse-ball="24" data-ball-float="4.2"></span>
+        <span class="footer-ball home-sec-ball home-sec-ball--6" data-mouse-ball="-30" data-ball-float="4.9"></span>
     </div>
 
     <div class="container about-ref-container">

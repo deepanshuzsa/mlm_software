@@ -1,4 +1,4 @@
-<section id="final-cta" class="section cta-section" aria-labelledby="finalCtaTitle">
+<section id="final-cta" class="section cta-section" data-mouse-zone aria-labelledby="finalCtaTitle">
     <div class="container">
         <div class="cta-banner cta-banner--light reveal">
             <!-- Subtle Looping Light Tech Video Backdrop with Graceful Fallback -->
@@ -13,6 +13,12 @@
             <div class="cta-particles" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
+            <span class="footer-ball home-cta-ball home-cta-ball--1" data-mouse-ball="36" data-ball-float="0.4" aria-hidden="true"></span>
+            <span class="footer-ball home-cta-ball home-cta-ball--2" data-mouse-ball="-28" data-ball-float="1.2" aria-hidden="true"></span>
+            <span class="footer-ball home-cta-ball home-cta-ball--3" data-mouse-ball="42" data-ball-float="2.1" aria-hidden="true"></span>
+            <span class="footer-ball home-cta-ball home-cta-ball--4" data-mouse-ball="-34" data-ball-float="2.9" aria-hidden="true"></span>
+            <span class="footer-ball home-cta-ball home-cta-ball--5" data-mouse-ball="26" data-ball-float="3.8" aria-hidden="true"></span>
+            <span class="footer-ball home-cta-ball home-cta-ball--6" data-mouse-ball="-40" data-ball-float="4.6" aria-hidden="true"></span>
 
             <div class="cta-banner-grid">
                 <div class="cta-banner-copy">
