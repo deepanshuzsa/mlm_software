@@ -2,32 +2,23 @@
 
 namespace Tests\Feature;
 
-use App\Models\Admin;
 use App\Models\Project;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProjectDemoWorkflowTest extends TestCase
 {
-    private Admin $admin;
+    private const TEST_PASSKEY = 'TestStudioPass#2026';
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        if (!Schema::hasTable('admins')) {
-            Schema::create('admins', function (Blueprint $table) {
-                $table->id();
-                $table->string('email')->unique();
-                $table->string('password');
-                $table->rememberToken();
-                $table->timestamps();
-            });
-        }
+        Config::set('services.demo_manager.passkey', self::TEST_PASSKEY);
 
         if (!Schema::hasTable('projects')) {
             Schema::create('projects', function (Blueprint $table) {
@@ -46,23 +37,20 @@ class ProjectDemoWorkflowTest extends TestCase
                 $table->timestamps();
             });
         }
-
-        $this->admin = Admin::create([
-            'email' => 'architect@example.com',
-            'password' => Hash::make('StrongPass#2026'),
-        ]);
     }
 
-    public function test_unauthorized_users_cannot_access_admin_demo_manager_or_apis(): void
+    public function test_unauthorized_users_see_unlock_screen_and_cannot_hit_demo_studio_apis(): void
     {
-        $this->get('/admin/demo-manager')
-            ->assertRedirect('/admin');
+        $this->get('/demo-studio')
+            ->assertOk()
+            ->assertSee('Unlock Demo Studio')
+            ->assertDontSee('Manage MLM');
 
-        $this->getJson('/admin/demo-manager/list')
+        $this->getJson('/demo-studio/list')
             ->assertStatus(401)
             ->assertJson(['success' => false]);
 
-        $this->postJson('/admin/demo-manager/projects', [
+        $this->postJson('/demo-studio/projects', [
             'project_name' => 'Unauthorized Injection',
         ])->assertStatus(401);
 
@@ -75,49 +63,69 @@ class ProjectDemoWorkflowTest extends TestCase
             'status' => Project::STATUS_DRAFT,
         ]);
 
-        $this->putJson("/admin/demo-manager/projects/{$dummy->id}", [
+        $this->putJson("/demo-studio/projects/{$dummy->id}", [
             'project_name' => 'Tampered',
         ])->assertStatus(401);
 
-        $this->patchJson("/admin/demo-manager/projects/{$dummy->id}/toggle-status")
+        $this->patchJson("/demo-studio/projects/{$dummy->id}/toggle-status")
             ->assertStatus(401);
 
-        $this->deleteJson("/admin/demo-manager/projects/{$dummy->id}")
+        $this->deleteJson("/demo-studio/projects/{$dummy->id}")
             ->assertStatus(401);
     }
 
-    public function test_public_navigation_exposes_projects_and_hides_admin_demo_manager(): void
+    public function test_public_navigation_exposes_projects_and_hides_demo_studio(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('Projects')
             ->assertSee(route('frontend.projects'), false)
+            ->assertDontSee('/demo-studio', false)
             ->assertDontSee('/admin/demo-manager', false);
 
         $this->get('/projects')
             ->assertOk()
             ->assertSee('Explore Our MLM')
+            ->assertDontSee('/demo-studio', false)
             ->assertDontSee('/admin/demo-manager', false);
     }
 
-    public function test_complete_admin_crud_publish_unpublish_upload_and_delete_workflow(): void
+    public function test_one_step_passkey_unlock_and_lock_workflow(): void
+    {
+        $this->post('/demo-studio/unlock', ['passkey' => 'WrongPass'])
+            ->assertSessionHasErrors('passkey');
+
+        $this->get('/demo-studio')->assertSee('Unlock Demo Studio');
+
+        $this->followingRedirects()
+            ->post('/demo-studio/unlock', ['passkey' => self::TEST_PASSKEY])
+            ->assertOk()
+            ->assertSee('Manage MLM');
+
+        $this->followingRedirects()
+            ->post('/demo-studio/lock')
+            ->assertOk()
+            ->assertSee('Unlock Demo Studio');
+
+        $this->getJson('/demo-studio/list')->assertStatus(401);
+    }
+
+    public function test_complete_demo_studio_crud_publish_unpublish_upload_and_delete_workflow(): void
     {
         Storage::fake('public');
 
         $session = [
-            'ADMIN_LOGIN' => true,
-            'ADMIN_ID' => $this->admin->id,
+            'DEMO_STUDIO_AUTHORIZED' => true,
         ];
 
-        // 1. Authorized admin can open Demo Manager
         $this->withSession($session)
-            ->get('/admin/demo-manager')
+            ->get('/demo-studio')
             ->assertOk()
             ->assertSee('Manage MLM');
 
-        // 2. Reject invalid (non-HTTPS) demo URL & non-image upload
+        // Reject invalid (non-HTTPS) demo URL & non-image upload
         $this->withSession($session)
-            ->postJson('/admin/demo-manager/projects', [
+            ->postJson('/demo-studio/projects', [
                 'project_name' => 'Bad URL Test',
                 'description' => 'Testing validation for unsafe non-HTTPS demo URLs.',
                 'category' => 'Binary MLM Software',
@@ -128,13 +136,13 @@ class ProjectDemoWorkflowTest extends TestCase
             ->assertStatus(422)
             ->assertJsonValidationErrors(['demo_url', 'thumbnail_image']);
 
-        // 3. Create published + featured project with thumbnail & gallery upload
+        // Create published + featured project with thumbnail & gallery upload
         $thumb = UploadedFile::fake()->image('cover.png', 1200, 750);
         $gal1 = UploadedFile::fake()->image('screen1.webp', 1200, 750);
         $gal2 = UploadedFile::fake()->image('screen2.jpg', 1200, 750);
 
         $createRes = $this->withSession($session)
-            ->postJson('/admin/demo-manager/projects', [
+            ->postJson('/demo-studio/projects', [
                 'project_name' => 'Hybrid AI Payout Matrix',
                 'description' => 'End-to-end hybrid matrix payout engine with AI anomaly detection and live ledger.',
                 'project_details' => "Architecture Overview\n- Supports 3x9 spillover\n- Double-entry payout ledger",
@@ -161,7 +169,7 @@ class ProjectDemoWorkflowTest extends TestCase
             Storage::disk('public')->assertExists($galPath);
         }
 
-        // 4. Published project appears on /projects & /projects/{slug} with safe target="_blank" link
+        // Published project appears on /projects & /projects/{slug}
         $this->get('/projects')
             ->assertOk()
             ->assertSee('Hybrid AI Payout Matrix')
@@ -173,7 +181,7 @@ class ProjectDemoWorkflowTest extends TestCase
             ->assertSee('Supports 3x9 spillover')
             ->assertSee('target="_blank" rel="noopener noreferrer"', false);
 
-        // 5. Category & search filtering works cleanly via JSON partial API
+        // Category & search filtering works cleanly
         $this->getJson('/projects?category=' . urlencode('Hybrid MLM Software') . '&partial=1')
             ->assertOk()
             ->assertJsonPath('count', 1);
@@ -182,10 +190,10 @@ class ProjectDemoWorkflowTest extends TestCase
             ->assertOk()
             ->assertJsonPath('count', 0);
 
-        // 6. Admin edits the project & removes first gallery image
+        // Update project & remove first gallery image
         $removedGallery = $projectData['gallery_images'][0];
         $updateRes = $this->withSession($session)
-            ->postJson("/admin/demo-manager/projects/{$projectId}", [
+            ->postJson("/demo-studio/projects/{$projectId}", [
                 '_method' => 'PUT',
                 'project_name' => 'Hybrid AI Payout Matrix V2',
                 'description' => 'Updated hybrid matrix payout platform with multi-currency settlement wallets.',
@@ -207,9 +215,9 @@ class ProjectDemoWorkflowTest extends TestCase
             ->assertSee('Hybrid AI Payout Matrix V2')
             ->assertSee('https://demo.mlmsoftwares.org/hybrid-v2', false);
 
-        // 7. Admin unpublishes project -> disappears from /projects and /projects/{slug} returns 404
+        // Unpublish -> disappears from /projects and returns 404
         $this->withSession($session)
-            ->patchJson("/admin/demo-manager/projects/{$projectId}/toggle-status")
+            ->patchJson("/demo-studio/projects/{$projectId}/toggle-status")
             ->assertOk()
             ->assertJsonPath('project.status', 'draft')
             ->assertJsonPath('stats.published', 0)
@@ -222,31 +230,16 @@ class ProjectDemoWorkflowTest extends TestCase
         $this->get("/projects/{$updatedSlug}")
             ->assertNotFound();
 
-        // 8. Admin deletes project -> DB row and remaining storage files are deleted
+        // Delete -> DB row and remaining storage files are deleted
         $remainingThumb = $updateRes->json('project.thumbnail_image');
         $remainingGal = $updateRes->json('project.gallery_images.0');
 
         $this->withSession($session)
-            ->deleteJson("/admin/demo-manager/projects/{$projectId}")
+            ->deleteJson("/demo-studio/projects/{$projectId}")
             ->assertOk()
             ->assertJsonPath('stats.total', 0);
 
         Storage::disk('public')->assertMissing($remainingThumb);
         Storage::disk('public')->assertMissing($remainingGal);
-    }
-
-    public function test_admin_login_flow_grants_access_to_demo_manager(): void
-    {
-        $this->get('/admin/demo-manager')->assertRedirect('/admin');
-
-        $response = $this->withSession(['admin_otp' => '654321'])
-            ->followingRedirects()
-            ->post('/adminLogin', [
-                'email' => $this->admin->email,
-                'password' => 'StrongPass#2026',
-                'otp' => '654321',
-            ]);
-
-        $response->assertOk()->assertSee('Manage MLM');
     }
 }

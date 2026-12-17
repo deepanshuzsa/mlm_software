@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'demo_manager' => [
+        'passkey' => env('DEMO_MANAGER_PASSKEY'),
+    ],
+
 ];

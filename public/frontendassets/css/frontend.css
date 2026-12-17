@@ -9112,3 +9112,110 @@ p {
         display: none;
     }
 }
+
+
+/* Standalone 1-Step Passkey Unlock Screen (/demo-studio locked state) */
+.studio-unlock-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+.studio-unlock-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.studio-unlock-card {
+    width: 100%;
+    max-width: 490px;
+    padding: 34px 32px;
+    border-radius: 28px;
+}
+
+.studio-unlock-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.studio-unlock-card h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    color: #101A32;
+}
+
+.studio-unlock-card p {
+    margin: 0 0 22px;
+    color: #53627F;
+    font-size: 0.94rem;
+    line-height: 1.62;
+}
+
+.studio-unlock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.studio-pass-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.studio-pass-wrap input {
+    width: 100%;
+    height: 48px;
+    padding: 0 46px 0 16px !important;
+    border-radius: 16px;
+    border: 1px solid rgba(22, 73, 232, 0.2);
+    background: #FFFFFF;
+    color: #101A32;
+    font-size: 0.96rem;
+    outline: none;
+}
+
+.studio-pass-wrap input:focus {
+    border-color: #1649E8;
+    box-shadow: 0 0 0 4px rgba(8, 123, 255, 0.12);
+}
+
+.studio-pass-toggle {
+    position: absolute;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 0;
+    background: rgba(234, 245, 255, 0.85);
+    color: #1649E8;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.studio-unlock-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.studio-unlock-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(22, 73, 232, 0.1);
+    text-align: center;
+}
+
+.studio-unlock-footer a {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #1649E8;
+}

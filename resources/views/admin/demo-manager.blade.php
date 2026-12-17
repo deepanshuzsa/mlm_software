@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex,nofollow">
-    <title>Admin Demo Manager - AI MLM Company</title>
+    <meta name="referrer" content="no-referrer">
+    <title>Demo Studio - AI MLM Company</title>
 
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +27,7 @@
             <div class="container">
                 <div class="admin-demo-nav">
                     <div class="admin-demo-brand-group">
-                        <a href="{{ url('admin/dashboard') }}" class="brand brand-lockup" aria-label="Admin Dashboard">
+                        <a href="{{ route('demo-studio.index') }}" class="brand brand-lockup" aria-label="Demo Studio Home">
                             <span class="brand-mark" aria-hidden="true">
                                 <svg width="34" height="30" viewBox="0 0 42 36" fill="none">
                                     <defs>
@@ -42,21 +43,17 @@
                                 </svg>
                             </span>
                             <span class="brand-wordmark">
-                                <strong>Demo Manager</strong>
-                                <span>AI MLM Admin</span>
+                                <strong>Demo Studio</strong>
+                                <span>Private Workspace</span>
                             </span>
                         </a>
                         <span class="admin-shield-pill">
                             @include('frontend.partials.icon', ['name' => 'shield'])
-                            <span>Authorized Session</span>
+                            <span>Passkey Unlocked</span>
                         </span>
                     </div>
 
                     <div class="admin-demo-actions">
-                        <a href="{{ url('admin/dashboard') }}" class="btn btn-sales btn-sm">
-                            @include('frontend.partials.icon', ['name' => 'grid'])
-                            <span>Admin Panel</span>
-                        </a>
                         <a href="{{ route('frontend.projects') }}" target="_blank" rel="noopener noreferrer" class="btn btn-sales btn-sm">
                             @include('frontend.partials.icon', ['name' => 'eye'])
                             <span>Public Showcase</span>
@@ -64,10 +61,13 @@
                         <button type="button" class="btn-hero-primary btn-sm-pill" id="btnOpenAddProject">
                             <span>+ Add New Project</span>
                         </button>
-                        <a href="{{ url('admin/logout') }}" class="btn btn-sales btn-sm admin-logout-btn">
-                            @include('frontend.partials.icon', ['name' => 'lock'])
-                            <span>Logout</span>
-                        </a>
+                        <form action="{{ route('demo-studio.lock') }}" method="POST" style="display:inline-flex;margin:0;">
+                            @csrf
+                            <button type="submit" class="btn btn-sales btn-sm admin-logout-btn">
+                                @include('frontend.partials.icon', ['name' => 'lock'])
+                                <span>Lock Studio</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -412,9 +412,9 @@
         (() => {
             const csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
             const routes = {
-                list: @json(route('admin.demo-manager.list')),
-                store: @json(route('admin.demo-manager.store')),
-                baseProject: @json(url('/admin/demo-manager/projects')),
+                list: @json(route('demo-studio.list')),
+                store: @json(route('demo-studio.store')),
+                baseProject: @json(url('/demo-studio/projects')),
             };
 
             const els = {

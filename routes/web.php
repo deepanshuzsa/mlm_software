@@ -9,6 +9,7 @@ use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ProjectDemoController;
 use App\Http\Controllers\TempController;
 use App\Http\Middleware\AdminAuth;
+use App\Http\Middleware\DemoStudioAuth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontendController::class, 'home'])->name('frontend.home');
@@ -65,14 +66,21 @@ Route::middleware([AdminAuth::class])->group(function () {
     Route::get('/admin/blog/details', [BlogController::class, 'details'])->name('admin.blog.details');
     Route::put('/admin/blog/{blog}', [BlogController::class, 'update'])->name('admin.blog.update');
     Route::delete('/admin/blog/{blog}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
+});
 
-    // Hidden Admin Demo Manager (protected by AdminAuth + CSRF)
-    Route::get('/admin/demo-manager', [AdminProjectDemoController::class, 'index'])->name('admin.demo-manager.index');
-    Route::get('/admin/demo-manager/list', [AdminProjectDemoController::class, 'list'])->name('admin.demo-manager.list');
-    Route::post('/admin/demo-manager/projects', [AdminProjectDemoController::class, 'store'])->name('admin.demo-manager.store');
-    Route::get('/admin/demo-manager/projects/{project}', [AdminProjectDemoController::class, 'show'])->name('admin.demo-manager.show');
-    Route::put('/admin/demo-manager/projects/{project}', [AdminProjectDemoController::class, 'update'])->name('admin.demo-manager.update');
-    Route::patch('/admin/demo-manager/projects/{project}/toggle-status', [AdminProjectDemoController::class, 'toggleStatus'])->name('admin.demo-manager.toggle-status');
-    Route::patch('/admin/demo-manager/projects/{project}/toggle-featured', [AdminProjectDemoController::class, 'toggleFeatured'])->name('admin.demo-manager.toggle-featured');
-    Route::delete('/admin/demo-manager/projects/{project}', [AdminProjectDemoController::class, 'destroy'])->name('admin.demo-manager.destroy');
+// Standalone Hidden Demo Studio (outside /admin, protected by DemoStudioAuth passkey session)
+Route::get('/demo-studio', [AdminProjectDemoController::class, 'index'])->name('demo-studio.index');
+Route::post('/demo-studio/unlock', [AdminProjectDemoController::class, 'unlock'])
+    ->middleware('throttle:10,1')
+    ->name('demo-studio.unlock');
+Route::post('/demo-studio/lock', [AdminProjectDemoController::class, 'lock'])->name('demo-studio.lock');
+
+Route::middleware([DemoStudioAuth::class])->prefix('demo-studio')->group(function () {
+    Route::get('/list', [AdminProjectDemoController::class, 'list'])->name('demo-studio.list');
+    Route::post('/projects', [AdminProjectDemoController::class, 'store'])->name('demo-studio.store');
+    Route::get('/projects/{project}', [AdminProjectDemoController::class, 'show'])->name('demo-studio.show');
+    Route::put('/projects/{project}', [AdminProjectDemoController::class, 'update'])->name('demo-studio.update');
+    Route::patch('/projects/{project}/toggle-status', [AdminProjectDemoController::class, 'toggleStatus'])->name('demo-studio.toggle-status');
+    Route::patch('/projects/{project}/toggle-featured', [AdminProjectDemoController::class, 'toggleFeatured'])->name('demo-studio.toggle-featured');
+    Route::delete('/projects/{project}', [AdminProjectDemoController::class, 'destroy'])->name('demo-studio.destroy');
 });

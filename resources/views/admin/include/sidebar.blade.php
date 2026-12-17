@@ -66,9 +66,6 @@
                             class="menu-item {{ $segment1 == 'badges' ? 'active' : '' }}">{{ __('') }}</a> --}}
                     </div>
                 </div>
-                <div class="nav-item {{ request()->is('admin/demo-manager*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.demo-manager.index') }}"><i class="ik ik-layers"></i><span>Demo Manager</span></a>
-                </div>
                 <div class="nav-item mt-4 {{ request()->is('admin/settings') ? 'active' : '' }}">
                     <a href="{{ url('admin/settings') }}"><i class="ik ik-mail"></i><span>Email Marketing</span></a>
                 </div>

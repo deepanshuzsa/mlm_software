@@ -13,8 +13,14 @@ use Illuminate\View\View;
 
 class AdminProjectDemoController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        if ($request->session()->get('DEMO_STUDIO_AUTHORIZED') !== true) {
+            return view('demo-studio.unlock', [
+                'passkeyConfigured' => filled(config('services.demo_manager.passkey')),
+            ]);
+        }
+
         $projects = Project::latest('id')->get();
         $stats = $this->computeStats();
 
@@ -23,6 +29,39 @@ class AdminProjectDemoController extends Controller
             'stats' => $stats,
             'categories' => Project::CATEGORIES,
         ]);
+    }
+
+    public function unlock(Request $request)
+    {
+        $validated = $request->validate([
+            'passkey' => ['required', 'string', 'max:128'],
+        ]);
+
+        $expected = trim((string) config('services.demo_manager.passkey'));
+        if ($expected === '') {
+            return back()->withErrors([
+                'passkey' => 'DEMO_MANAGER_PASSKEY is not configured in .env on this server.',
+            ]);
+        }
+
+        if (!hash_equals($expected, trim($validated['passkey']))) {
+            return back()->withErrors([
+                'passkey' => 'Incorrect passkey. Access denied.',
+            ]);
+        }
+
+        $request->session()->regenerate();
+        $request->session()->put('DEMO_STUDIO_AUTHORIZED', true);
+
+        return redirect()->route('demo-studio.index');
+    }
+
+    public function lock(Request $request)
+    {
+        $request->session()->forget('DEMO_STUDIO_AUTHORIZED');
+        $request->session()->regenerateToken();
+
+        return redirect()->route('demo-studio.index')->with('status', 'Demo Studio locked successfully.');
     }
 
     public function list(Request $request): JsonResponse
