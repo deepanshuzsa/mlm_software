@@ -16,11 +16,31 @@
     <link rel="stylesheet" href="{{ asset('frontendassets/css/frontend.css') }}?v={{ filemtime(public_path('frontendassets/css/frontend.css')) }}">
 </head>
 
+@php
+    $workspaceBalls = [
+        ['class' => 'studio-ball--1', 'mouse' => '34',  'phase' => '0.4'],
+        ['class' => 'studio-ball--2', 'mouse' => '-28', 'phase' => '1.3'],
+        ['class' => 'studio-ball--3', 'mouse' => '42',  'phase' => '2.2'],
+        ['class' => 'studio-ball--4', 'mouse' => '-36', 'phase' => '3.1'],
+        ['class' => 'studio-ball--7', 'mouse' => '46',  'phase' => '0.9'],
+        ['class' => 'studio-ball--8', 'mouse' => '-40', 'phase' => '1.9'],
+        ['class' => 'studio-ball--9', 'mouse' => '30',  'phase' => '2.8'],
+        ['class' => 'studio-ball--10','mouse' => '-32', 'phase' => '3.7'],
+    ];
+@endphp
+
 <body class="saas-body admin-demo-body">
     @include('frontend.partials.svg-defs')
 
-    <div class="admin-demo-shell">
+    <div class="admin-demo-shell" data-mouse-zone>
         @include('frontend.partials.section-bg', ['tone' => 'blue'])
+
+        <div class="studio-bg-fx" aria-hidden="true">
+            <canvas class="hero-particles-canvas" data-hero-particles></canvas>
+            @foreach ($workspaceBalls as $ball)
+                <span class="footer-ball studio-ball {{ $ball['class'] }}" data-mouse-ball="{{ $ball['mouse'] }}" data-ball-float="{{ $ball['phase'] }}"></span>
+            @endforeach
+        </div>
 
         <!-- Hidden Admin Topbar -->
         <header class="admin-demo-topbar">
@@ -408,6 +428,7 @@
         </div>
     </div>
 
+    <script src="{{ asset('frontendassets/js/frontend.js') }}?v={{ filemtime(public_path('frontendassets/js/frontend.js')) }}" defer></script>
     <script>
         (() => {
             const csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');

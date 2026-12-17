@@ -14,11 +14,72 @@
     <link rel="stylesheet" href="{{ asset('frontendassets/css/frontend.css') }}?v={{ filemtime(public_path('frontendassets/css/frontend.css')) }}">
 </head>
 
+@php
+    $studioBalls = [
+        ['class' => 'studio-ball--1',  'mouse' => '36',  'phase' => '0.3'],
+        ['class' => 'studio-ball--2',  'mouse' => '-30', 'phase' => '1.1'],
+        ['class' => 'studio-ball--3',  'mouse' => '44',  'phase' => '2.0'],
+        ['class' => 'studio-ball--4',  'mouse' => '-38', 'phase' => '2.9'],
+        ['class' => 'studio-ball--5',  'mouse' => '28',  'phase' => '3.7'],
+        ['class' => 'studio-ball--6',  'mouse' => '-24', 'phase' => '4.5'],
+        ['class' => 'studio-ball--7',  'mouse' => '48',  'phase' => '0.8'],
+        ['class' => 'studio-ball--8',  'mouse' => '-42', 'phase' => '1.8'],
+        ['class' => 'studio-ball--9',  'mouse' => '32',  'phase' => '2.6'],
+        ['class' => 'studio-ball--10', 'mouse' => '-34', 'phase' => '3.4'],
+    ];
+@endphp
+
 <body class="saas-body admin-demo-body">
     @include('frontend.partials.svg-defs')
 
-    <div class="admin-demo-shell studio-unlock-shell">
+    <div class="admin-demo-shell studio-unlock-shell" data-mouse-zone>
         @include('frontend.partials.section-bg', ['tone' => 'purple'])
+
+        <!-- Kinetic Backdrop: Orbital Rings, Particle Canvas, Mouse-Reactive 3D Spheres & Floating Glass Widgets -->
+        <div class="studio-bg-fx" aria-hidden="true">
+            <div class="studio-ambient-ring is-outer"></div>
+            <div class="studio-ambient-ring is-inner"></div>
+            <canvas class="hero-particles-canvas" data-hero-particles></canvas>
+
+            @foreach ($studioBalls as $ball)
+                <span class="footer-ball studio-ball {{ $ball['class'] }}" data-mouse-ball="{{ $ball['mouse'] }}" data-ball-float="{{ $ball['phase'] }}"></span>
+            @endforeach
+
+            <div class="sol-glass-card studio-float-widget is-tl" data-tilt-layer="18">
+                <img src="{{ asset('frontendassets/images/hero/tile-shield.webp') }}" alt="" width="56" height="56">
+                <div>
+                    <strong>Passkey Protected</strong>
+                    <span>Zero /admin OTP Friction</span>
+                </div>
+            </div>
+
+            <div class="sol-glass-card studio-float-widget is-tr" data-tilt-layer="20">
+                <img src="{{ asset('frontendassets/images/hero/tile-growth.webp') }}" alt="" width="56" height="56">
+                <div>
+                    <strong>8 MLM Plan Types</strong>
+                    <span>Binary · Matrix · Hybrid</span>
+                </div>
+            </div>
+
+            <div class="sol-glass-card studio-float-widget is-bl" data-tilt-layer="22">
+                <picture>
+                    <source srcset="{{ asset('frontendassets/images/sections/mlm-command-dashboard.webp') }}" type="image/webp">
+                    <img src="{{ asset('frontendassets/images/sections/mlm-command-dashboard.jpg') }}" alt="" width="64" height="48">
+                </picture>
+                <div>
+                    <strong>Instant /projects Sync</strong>
+                    <span>Publish &amp; Draft Control</span>
+                </div>
+            </div>
+
+            <div class="sol-glass-card studio-float-widget is-br" data-tilt-layer="16">
+                <img src="{{ asset('frontendassets/images/hero/tile-team.webp') }}" alt="" width="56" height="56">
+                <div>
+                    <strong>Media &amp; Tech Stack</strong>
+                    <span>Cover · Gallery · Live URL</span>
+                </div>
+            </div>
+        </div>
 
         <main class="container studio-unlock-wrap">
             <div class="sol-glass-card studio-unlock-card">
@@ -90,6 +151,7 @@
         </main>
     </div>
 
+    <script src="{{ asset('frontendassets/js/frontend.js') }}?v={{ filemtime(public_path('frontendassets/js/frontend.js')) }}" defer></script>
     <script>
         document.getElementById('togglePasskeyBtn')?.addEventListener('click', () => {
             const input = document.getElementById('studioPasskey');
