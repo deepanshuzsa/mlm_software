@@ -33,20 +33,25 @@ class AdminProjectDemoController extends Controller
 
     public function unlock(Request $request)
     {
+        $inputPassword = $request->input('password', $request->input('passkey'));
+        $request->merge(['password' => $inputPassword]);
+
         $validated = $request->validate([
-            'passkey' => ['required', 'string', 'max:128'],
+            'password' => ['required', 'string', 'max:128'],
+        ], [
+            'password.required' => 'Please enter your studio password.',
         ]);
 
         $expected = trim((string) config('services.demo_manager.passkey'));
         if ($expected === '') {
             return back()->withErrors([
-                'passkey' => 'DEMO_MANAGER_PASSKEY is not configured in .env on this server.',
+                'password' => 'DEMO_MANAGER_PASSKEY is not configured in .env on this server.',
             ]);
         }
 
-        if (!hash_equals($expected, trim($validated['passkey']))) {
+        if (!hash_equals($expected, trim($validated['password']))) {
             return back()->withErrors([
-                'passkey' => 'Incorrect passkey. Access denied.',
+                'password' => 'Incorrect password. Access denied.',
             ]);
         }
 

@@ -14,7 +14,7 @@ class DemoStudioAuth
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Demo Studio session is locked. Unlock with your passkey first.',
+                    'message' => 'Demo Studio session is locked. Unlock with your password first.',
                 ], 401);
             }
 

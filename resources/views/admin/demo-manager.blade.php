@@ -69,7 +69,7 @@
                         </a>
                         <span class="admin-shield-pill">
                             @include('frontend.partials.icon', ['name' => 'shield'])
-                            <span>Passkey Unlocked</span>
+                            <span>Password Unlocked</span>
                         </span>
                     </div>
 

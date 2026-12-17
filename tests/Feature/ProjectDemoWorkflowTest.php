@@ -92,13 +92,13 @@ class ProjectDemoWorkflowTest extends TestCase
 
     public function test_one_step_passkey_unlock_and_lock_workflow(): void
     {
-        $this->post('/demo-studio/unlock', ['passkey' => 'WrongPass'])
-            ->assertSessionHasErrors('passkey');
+        $this->post('/demo-studio/unlock', ['password' => 'WrongPass'])
+            ->assertSessionHasErrors('password');
 
         $this->get('/demo-studio')->assertSee('Unlock Demo Studio');
 
         $this->followingRedirects()
-            ->post('/demo-studio/unlock', ['passkey' => self::TEST_PASSKEY])
+            ->post('/demo-studio/unlock', ['password' => self::TEST_PASSKEY])
             ->assertOk()
             ->assertSee('Manage MLM');
 

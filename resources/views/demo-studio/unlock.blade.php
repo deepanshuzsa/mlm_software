@@ -48,8 +48,8 @@
             <div class="sol-glass-card studio-float-widget is-tl" data-tilt-layer="18">
                 <img src="{{ asset('frontendassets/images/hero/tile-shield.webp') }}" alt="" width="56" height="56">
                 <div>
-                    <strong>Passkey Protected</strong>
-                    <span>Zero /admin OTP Friction</span>
+                    <strong>Password Protected</strong>
+                    <span>Private Studio Workspace</span>
                 </div>
             </div>
 
@@ -105,7 +105,7 @@
                 </div>
 
                 <h1>Unlock <span class="hero-gradient-text">Demo Studio.</span></h1>
-                <p>Enter your private studio passkey to add, edit, upload screenshots, and publish MLM software demos directly to the public Projects showcase.</p>
+                <p>Enter your studio password to add, edit, upload screenshots, and publish MLM software demos directly to the public Projects showcase.</p>
 
                 @if (session('status'))
                     <div class="admin-toast is-success" style="margin-bottom:14px;">{{ session('status') }}</div>
@@ -113,7 +113,7 @@
 
                 @if (!$passkeyConfigured)
                     <div class="admin-form-errors">
-                        Server configuration required: add <code>DEMO_MANAGER_PASSKEY</code> inside <code>.env</code> to enable passkey unlock.
+                        Server configuration required: add <code>DEMO_MANAGER_PASSKEY</code> inside <code>.env</code> to enable password login.
                     </div>
                 @endif
 
@@ -126,11 +126,11 @@
                 <form action="{{ route('demo-studio.unlock') }}" method="POST" class="studio-unlock-form">
                     @csrf
                     <div class="admin-form-field">
-                        <label for="studioPasskey">Studio Passkey</label>
+                        <label for="studioPassword">Password</label>
                         <div class="studio-pass-wrap">
-                            <input type="password" id="studioPasskey" name="passkey"
-                                placeholder="Enter your private passkey" required autofocus autocomplete="current-password">
-                            <button type="button" class="studio-pass-toggle" id="togglePasskeyBtn" aria-label="Show or hide passkey">
+                            <input type="password" id="studioPassword" name="password"
+                                placeholder="Enter password" required autofocus autocomplete="current-password">
+                            <button type="button" class="studio-pass-toggle" id="togglePasskeyBtn" aria-label="Show or hide password">
                                 @include('frontend.partials.icon', ['name' => 'eye'])
                             </button>
                         </div>
@@ -154,7 +154,7 @@
     <script src="{{ asset('frontendassets/js/frontend.js') }}?v={{ filemtime(public_path('frontendassets/js/frontend.js')) }}" defer></script>
     <script>
         document.getElementById('togglePasskeyBtn')?.addEventListener('click', () => {
-            const input = document.getElementById('studioPasskey');
+            const input = document.getElementById('studioPassword');
             if (!input) return;
             input.type = input.type === 'password' ? 'text' : 'password';
         });
