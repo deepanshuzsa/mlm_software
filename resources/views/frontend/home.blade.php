@@ -726,19 +726,21 @@
                 <div class="sol-ref-bento">
                     @foreach ($solBentoCards as $card)
                         <article id="{{ $card['id'] }}" class="sol-glass-card sol-bento-card reveal">
-                            <div class="sol-bento-copy">
+                            <div class="sol-bento-head">
                                 <span class="sol-pill-badge sm">
                                     <span class="sol-badge-icon {{ $card['tone'] }}">@include('frontend.partials.icon', ['name' => $card['badgeIcon']])</span>
                                     <span>{{ $card['badge'] }}</span>
                                 </span>
-                                <h3>{{ $card['title'] }}</h3>
-                                <p>{{ $card['text'] }}</p>
                                 <a href="{{ $card['href'] }}" class="sol-circle-arrow" aria-label="Open {{ $card['title'] }}">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                                 </a>
                             </div>
-                            <div class="sol-bento-art">
+                            <a href="{{ $card['href'] }}" class="sol-bento-art sol-bento-art--stage" aria-label="Explore {{ $card['title'] }}">
                                 @include('frontend.partials.sol-ref-artwork', ['name' => $card['art']])
+                            </a>
+                            <div class="sol-bento-copy">
+                                <h3>{{ $card['title'] }}</h3>
+                                <p>{{ $card['text'] }}</p>
                             </div>
                         </article>
                     @endforeach

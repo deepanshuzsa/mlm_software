@@ -37,7 +37,7 @@
             'cls' => 'sol-art sol-art-tree sol-3d-render',
         ],
         'phone' => [
-            'base' => 'frontendassets/images/sections/mobile-dual-phones',
+            'base' => 'frontendassets/images/sections/mlm-mobile-screens-3d',
             'alt' => '3D Mobile MLM App UI',
             'w' => 1152,
             'h' => 864,

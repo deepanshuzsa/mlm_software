@@ -242,70 +242,78 @@
             <!-- Bottom 4 Home-Matched Bento Screen Cards -->
             <div class="sol-ref-bento">
                 <article class="sol-glass-card sol-bento-card reveal">
-                    <div class="sol-bento-copy">
+                    <div class="sol-bento-head">
                         <span class="sol-pill-badge sm">
                             <span class="sol-badge-icon blue">@include('frontend.partials.icon', ['name' => 'wallet'])</span>
                             <span>Mobile Wallet</span>
                         </span>
-                        <h3>Smart E-Wallet &amp; Payouts</h3>
-                        <p>Holding, TDS &amp; instant mobile withdrawals.</p>
                         <a href="#demoModal" class="sol-circle-arrow" data-demo-open data-module-target="Mobile Wallet UI" aria-label="Preview Mobile Wallet">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                         </a>
                     </div>
-                    <div class="sol-bento-art">
+                    <div class="sol-bento-art sol-bento-art--stage">
                         @include('frontend.partials.sol-ref-artwork', ['name' => 'wallet'])
+                    </div>
+                    <div class="sol-bento-copy">
+                        <h3>Smart E-Wallet &amp; Payouts</h3>
+                        <p>Holding, TDS &amp; instant mobile withdrawals.</p>
                     </div>
                 </article>
 
                 <article class="sol-glass-card sol-bento-card reveal">
-                    <div class="sol-bento-copy">
+                    <div class="sol-bento-head">
                         <span class="sol-pill-badge sm">
                             <span class="sol-badge-icon purple">@include('frontend.partials.icon', ['name' => 'chart'])</span>
                             <span>Earnings Hub</span>
                         </span>
-                        <h3>Income &amp; Rank Analytics</h3>
-                        <p>Binary pairs, level income &amp; volume trends.</p>
                         <a href="#demoModal" class="sol-circle-arrow" data-demo-open data-module-target="Earnings Analytics UI" aria-label="Preview Earnings Hub">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                         </a>
                     </div>
-                    <div class="sol-bento-art">
+                    <div class="sol-bento-art sol-bento-art--stage">
                         @include('frontend.partials.sol-ref-artwork', ['name' => 'chart'])
+                    </div>
+                    <div class="sol-bento-copy">
+                        <h3>Income &amp; Rank Analytics</h3>
+                        <p>Binary pairs, level income &amp; volume trends.</p>
                     </div>
                 </article>
 
                 <article class="sol-glass-card sol-bento-card reveal">
-                    <div class="sol-bento-copy">
+                    <div class="sol-bento-head">
                         <span class="sol-pill-badge sm">
                             <span class="sol-badge-icon indigo">@include('frontend.partials.icon', ['name' => 'sitemap'])</span>
                             <span>Pocket Tree</span>
                         </span>
-                        <h3>Touch Tree Explorer</h3>
-                        <p>Pinch, inspect &amp; place prospects cleanly.</p>
                         <a href="#demoModal" class="sol-circle-arrow" data-demo-open data-module-target="Mobile Genealogy Tree" aria-label="Preview Genealogy Tree">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                         </a>
                     </div>
-                    <div class="sol-bento-art">
+                    <div class="sol-bento-art sol-bento-art--stage">
                         @include('frontend.partials.sol-ref-artwork', ['name' => 'tree'])
+                    </div>
+                    <div class="sol-bento-copy">
+                        <h3>Touch Tree Explorer</h3>
+                        <p>Pinch, inspect &amp; place prospects cleanly.</p>
                     </div>
                 </article>
 
                 <article class="sol-glass-card sol-bento-card reveal">
-                    <div class="sol-bento-copy">
+                    <div class="sol-bento-head">
                         <span class="sol-pill-badge sm">
                             <span class="sol-badge-icon blue">@include('frontend.partials.icon', ['name' => 'mobile'])</span>
                             <span>Multi-Platform</span>
                         </span>
-                        <h3>Distributor Mobile Apps</h3>
-                        <p>iOS &amp; Android pocket access live.</p>
                         <a href="#demoModal" class="sol-circle-arrow" data-demo-open data-module-target="Android & iOS App UI" aria-label="Preview Mobile App">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                         </a>
                     </div>
-                    <div class="sol-bento-art">
+                    <div class="sol-bento-art sol-bento-art--stage">
                         @include('frontend.partials.sol-ref-artwork', ['name' => 'phone'])
+                    </div>
+                    <div class="sol-bento-copy">
+                        <h3>Distributor Mobile Apps</h3>
+                        <p>iOS &amp; Android pocket access live.</p>
                     </div>
                 </article>
             </div>
