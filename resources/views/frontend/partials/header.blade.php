@@ -20,7 +20,7 @@
         'frontend.blog.details',
         'frontend.contact',
         'frontend.meerut'
-    );
+    ) || trim($__env->yieldContent('overlay_hero')) === '1';
 @endphp
 
 <header class="topbar {{ $isOverlayHero ? 'topbar--overlay' : '' }}" data-site-header>

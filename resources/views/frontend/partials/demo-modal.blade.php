@@ -1,3 +1,6 @@
+@php
+    $errors = $errors ?? new \Illuminate\Support\ViewErrorBag();
+@endphp
 <div id="demoModal" class="modal-overlay" data-auto-open="1400" aria-hidden="true">
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
         <button class="modal-close" type="button" aria-label="Close demo form">
