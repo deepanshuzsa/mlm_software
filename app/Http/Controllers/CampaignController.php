@@ -139,8 +139,8 @@ class CampaignController extends Controller
     }
 
     /**
-     * Safely resolve a registered member from the `member_details` table by
-     * username (if present), memberid/user_code (if present), exact name, slugified name, or ID.
+     * Safely resolve a registered member from the `member_details` table by `user_id`
+     * (falling back to legacy identifier columns only if `user_id` column does not exist).
      */
     private function resolveRegisteredMember(string $identifier, bool $enforceReserved = true): ?MemberDetail
     {
@@ -157,13 +157,20 @@ class CampaignController extends Controller
         }
 
         $lowerRaw = strtolower($raw);
-        $slug = Str::slug($raw);
 
+        if (Schema::hasColumn('member_details', 'user_id')) {
+            return MemberDetail::query()
+                ->whereNotNull('user_id')
+                ->whereRaw('LOWER(TRIM(user_id)) = ?', [$lowerRaw])
+                ->first();
+        }
+
+        $slug = Str::slug($raw);
         $hasUsername = Schema::hasColumn('member_details', 'username');
         $hasMemberId = Schema::hasColumn('member_details', 'memberid');
         $hasUserCode = Schema::hasColumn('member_details', 'user_code');
 
-        $member = MemberDetail::query()
+        return MemberDetail::query()
             ->where(function ($query) use ($hasUsername, $hasMemberId, $hasUserCode, $lowerRaw, $slug, $raw) {
                 if ($hasUsername) {
                     $query->whereRaw('LOWER(username) = ?', [$lowerRaw]);
@@ -177,35 +184,11 @@ class CampaignController extends Controller
                 if ($hasUserCode) {
                     $query->orWhereRaw('LOWER(user_code) = ?', [$lowerRaw]);
                 }
-                $query->orWhereRaw('LOWER(TRIM(name)) = ?', [$lowerRaw])
-                    ->orWhereRaw('LOWER(REPLACE(TRIM(name), " ", "-")) = ?', [$lowerRaw]);
-
                 if (ctype_digit($raw)) {
                     $query->orWhere('id', (int) $raw);
                 }
             })
             ->first();
-
-        if (!$member && $slug !== '') {
-            $member = MemberDetail::query()
-                ->orderBy('id')
-                ->get()
-                ->first(function (MemberDetail $candidate) use ($slug, $hasUsername, $hasMemberId, $hasUserCode) {
-                    if ($hasUsername && !empty($candidate->username) && Str::slug($candidate->username) === $slug) {
-                        return true;
-                    }
-                    if (!empty($candidate->name) && Str::slug($candidate->name) === $slug) {
-                        return true;
-                    }
-                    $code = $hasMemberId ? ($candidate->memberid ?? null) : ($hasUserCode ? ($candidate->user_code ?? null) : null);
-                    if (!empty($candidate->name) && !empty($code) && Str::slug($candidate->name . '-' . $code) === $slug) {
-                        return true;
-                    }
-                    return false;
-                });
-        }
-
-        return $member;
     }
 
     /**
@@ -215,10 +198,14 @@ class CampaignController extends Controller
      */
     private function formatPublicProfile(MemberDetail $member, ?string $campaignSlug): array
     {
-        $memberCode = $member->memberid ?? $member->user_code ?? ('MEM-' . str_pad((string) $member->id, 4, '0', STR_PAD_LEFT));
+        $memberCode = !empty($member->user_id)
+            ? trim((string) $member->user_id)
+            : ($member->memberid ?? $member->user_code ?? ('MEM-' . str_pad((string) $member->id, 4, '0', STR_PAD_LEFT)));
         $publicUsername = !empty($member->username)
-            ? (string) $member->username
-            : (Str::slug((string) ($member->name ?? '')) ?: (string) $memberCode);
+            ? trim((string) $member->username)
+            : (!empty($member->user_id)
+                ? trim((string) $member->user_id)
+                : (Str::slug((string) ($member->name ?? '')) ?: (string) $memberCode));
 
         $pathPrefix = $campaignSlug ? '/' . trim($campaignSlug, '/') : '';
         $profilePath = $pathPrefix . '/' . $publicUsername;
