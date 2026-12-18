@@ -23,4 +23,11 @@ return [
         'description' => 'Partner Growth & MLM Expansion Drive',
         'view' => 'frontend.campaigns.compaigntwo',
     ],
+    'new-year-discount' => [
+        'slug' => 'new-year-discount',
+        'title' => 'New Year Special Offer — 20% Instant Discount',
+        'badge' => 'New Year 20% Off',
+        'description' => 'New Year Special Offer: Get Instant 20% Discount on AI-Powered MLM Software.',
+        'view' => 'frontend.campaigns.new-year-discount',
+    ],
 ];

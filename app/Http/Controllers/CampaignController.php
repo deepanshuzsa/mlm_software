@@ -268,6 +268,8 @@ class CampaignController extends Controller
             'member_code' => $memberCode,
             'company_name' => $member->company_name ?? null,
             'downline' => isset($member->downline) ? (int) $member->downline : null,
+            'email' => !empty($member->email) ? trim((string) $member->email) : null,
+            'mobile' => !empty($rawMobile) ? trim((string) $rawMobile) : null,
             'email_masked' => $emailMasked,
             'mobile_masked' => $mobileMasked,
             'joined_at' => $joinedAt,

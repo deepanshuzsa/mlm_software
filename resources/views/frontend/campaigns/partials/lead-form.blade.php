@@ -94,6 +94,71 @@
         transform: translateY(-2px);
         box-shadow: 0 18px 34px rgba(217, 148, 25, 0.36);
     }
+    .lead-submit-btn--festive {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 48%, #b91c1c 100%);
+        box-shadow: 0 14px 32px rgba(220, 38, 38, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .lead-submit-btn--festive:hover {
+        box-shadow: 0 20px 38px rgba(185, 28, 28, 0.40);
+    }
+    .lead-card--festive {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 92% 4%, rgba(251, 191, 36, 0.20), transparent 36%),
+            radial-gradient(circle at 8% 12%, rgba(239, 68, 68, 0.08), transparent 34%),
+            #ffffff;
+        border: 1.5px solid #fcd34d;
+        box-shadow:
+            0 28px 65px rgba(180, 83, 9, 0.14),
+            0 6px 18px rgba(220, 38, 38, 0.06);
+        padding-top: 32px;
+    }
+    .lead-card--festive::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #dc2626 100%);
+    }
+    .lead-card--festive .lead-input:focus,
+    .lead-card--festive .lead-textarea:focus {
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.20);
+    }
+    .lead-festive-seal {
+        position: absolute;
+        top: 18px;
+        right: -34px;
+        width: 132px;
+        transform: rotate(36deg);
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        color: #fef08a;
+        text-align: center;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        padding: 5px 0;
+        box-shadow: 0 6px 16px rgba(153, 27, 27, 0.26);
+        pointer-events: none;
+    }
+    .lead-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
     .lead-alert-success {
         background: #ecfdf5;
         border: 1px solid #a7f3d0;
@@ -139,15 +204,31 @@
     }
 </style>
 
-<div id="lead-form-card" class="lead-card">
-    <div class="lead-logo-wrap">
-        <img src="{{ asset('logo/logo.png') }}" alt="{{ config('app.name', 'MLM Software') }}">
-    </div>
+@php
+    $isFestive = ($leadTheme ?? 'default') === 'festive';
+    $formTitle = $leadTitle ?? 'Share Your Requirement';
+    $formSubtitle = $leadSubtitle ?? 'Tell us about your business or software requirements and our team will connect with you shortly.';
+    $formRequirementPlaceholder = $leadRequirementPlaceholder ?? 'Write your requirement (e.g. Custom billing & inventory software, web portal, mobile app...)';
+    $formSubmitLabel = $leadSubmitLabel ?? 'Submit Details';
+@endphp
+
+<div id="lead-form-card" class="lead-card {{ $isFestive ? 'lead-card--festive' : '' }}">
+    @if ($isFestive)
+        <div class="lead-festive-seal" aria-hidden="true">20% OFF</div>
+    @endif
+    @if ($showLeadLogo ?? true)
+        <div class="lead-logo-wrap">
+            <img src="{{ asset('logo/logo.png') }}" alt="{{ config('app.name', 'MLM Software') }}">
+        </div>
+    @endif
 
     <div class="lead-head">
-        <h2>Share Your Requirement</h2>
+        @if (!empty($leadBadge))
+            <span class="lead-pill">{{ $leadBadge }}</span>
+        @endif
+        <h2>{{ $formTitle }}</h2>
         <p>
-            Tell us about your business or software requirements and our team will connect with you shortly.
+            {{ $formSubtitle }}
         </p>
     </div>
 
@@ -245,7 +326,7 @@
             <textarea
                 class="lead-textarea"
                 name="requirement"
-                placeholder="Write your requirement (e.g. Custom billing & inventory software, web portal, mobile app...)"
+                placeholder="{{ $formRequirementPlaceholder }}"
                 required
             >{{ old('requirement') }}</textarea>
             @error('requirement')
@@ -253,12 +334,12 @@
             @enderror
         </div>
 
-        <button class="lead-submit-btn" type="submit">
+        <button class="lead-submit-btn {{ $isFestive ? 'lead-submit-btn--festive' : '' }}" type="submit">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
             </svg>
-            <span>Submit Details</span>
+            <span>{{ $formSubmitLabel }}</span>
         </button>
 
         <p class="lead-secure-note">
