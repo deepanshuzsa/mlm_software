@@ -239,6 +239,12 @@ class CampaignController extends Controller
             }
         }
 
+        $waDigitsRaw = !empty($rawMobile) ? ltrim((string) preg_replace('/\D+/', '', (string) $rawMobile), '0') : '';
+        $waDigits = strlen($waDigitsRaw) === 10
+            ? '91' . $waDigitsRaw
+            : ($waDigitsRaw !== '' ? $waDigitsRaw : '919058521613');
+        $whatsappUrl = 'https://wa.me/' . $waDigits;
+
         $avatarUrl = null;
         if (!empty($member->profile_image)) {
             $img = trim((string) $member->profile_image);
@@ -270,6 +276,7 @@ class CampaignController extends Controller
             'downline' => isset($member->downline) ? (int) $member->downline : null,
             'email' => !empty($member->email) ? trim((string) $member->email) : null,
             'mobile' => !empty($rawMobile) ? trim((string) $rawMobile) : null,
+            'whatsapp_url' => $whatsappUrl,
             'email_masked' => $emailMasked,
             'mobile_masked' => $mobileMasked,
             'joined_at' => $joinedAt,
