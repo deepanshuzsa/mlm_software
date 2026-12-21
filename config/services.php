@@ -39,4 +39,9 @@ return [
         'passkey' => env('DEMO_MANAGER_PASSKEY'),
     ],
 
+    'marketing_leads' => [
+        'url' => env('MARKETING_LEADS_API_URL', 'http://127.0.0.1:8001/api/external/new-leads'),
+        'api_key' => env('MARKETING_LEADS_API_KEY', 'mt_ext_leads_key_2026_change_in_prod'),
+    ],
+
 ];

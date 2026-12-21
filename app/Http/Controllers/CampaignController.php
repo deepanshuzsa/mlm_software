@@ -7,6 +7,8 @@ use App\Models\MemberDetail;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -118,7 +120,7 @@ class CampaignController extends Controller
             'requirement' => ['required', 'string', 'max:2000'],
         ]);
 
-        LeadDetail::create([
+        $lead = LeadDetail::create([
             'user_id' => !empty($validated['user_id']) ? trim($validated['user_id']) : null,
             'campaign' => !empty($validated['campaign']) ? trim($validated['campaign']) : null,
             'name' => trim($validated['name']),
@@ -131,11 +133,91 @@ class CampaignController extends Controller
             'api_sync_status' => 'pending',
         ]);
 
+        $this->syncLeadToMarketingApi($lead);
+
         $backUrl = strtok(url()->previous() ?: url('/'), '#') . '#lead-form-card';
 
         return redirect()
             ->to($backUrl)
             ->with('lead_success', 'Thank you! Your details have been submitted successfully.');
+    }
+
+    /**
+     * Push a newly stored lead to the external Marketing Tool Inbound Leads API.
+     */
+    private function syncLeadToMarketingApi(LeadDetail $lead): void
+    {
+        $apiUrl = trim((string) config('services.marketing_leads.url', ''));
+        $apiKey = trim((string) config('services.marketing_leads.api_key', ''));
+
+        if ($apiUrl === '' || $apiKey === '') {
+            return;
+        }
+
+        $payload = [
+            'user_id' => $lead->user_id ?: 'UNASSIGNED',
+            'name' => $lead->name,
+            'mobile' => $lead->mobile,
+            'email' => $lead->email,
+            'city' => $lead->city,
+            'state' => $lead->state,
+            'country' => $lead->country,
+            'requirement' => $lead->requirement,
+        ];
+
+        try {
+            $response = Http::withHeaders([
+                'X-API-Key' => $apiKey,
+                'Accept' => 'application/json',
+            ])
+                ->timeout(10)
+                ->post($apiUrl, $payload);
+
+            if ($response->successful()) {
+                $lead->update([
+                    'api_sync_status' => 'synced',
+                    'api_response' => $response->body(),
+                ]);
+
+                return;
+            }
+
+            $errorBody = 'HTTP ' . $response->status() . ': ' . $response->body();
+            $lead->update([
+                'api_sync_status' => 'failed',
+                'api_response' => $errorBody,
+            ]);
+
+            $this->logSyncWarning('Marketing leads API sync returned non-success status.', [
+                'lead_id' => $lead->id,
+                'status' => $response->status(),
+                'response' => $response->body(),
+            ]);
+        } catch (\Throwable $e) {
+            $lead->update([
+                'api_sync_status' => 'failed',
+                'api_response' => $e->getMessage(),
+            ]);
+
+            $this->logSyncWarning('Marketing leads API sync threw an exception.', [
+                'lead_id' => $lead->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * Log API sync warnings without letting log I/O failures break lead submission.
+     *
+     * @param array<string, mixed> $context
+     */
+    private function logSyncWarning(string $message, array $context): void
+    {
+        try {
+            Log::warning($message, $context);
+        } catch (\Throwable) {
+            // Never fail user form submission if the log stream is unwritable.
+        }
     }
 
     /**
